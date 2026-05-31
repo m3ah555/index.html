@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>اختبار حب سكوني 🐻💕</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to bottom, #111424, #2a1a2f);
+            color: #fff;
+            font-family: 'Tajawal', Tahoma, sans-serif;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            user-select: none;
+            position: relative;
+            transition: background 1s ease;
+        }
+
+        #bubbles-bg {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+        .bubble {
+            position: absolute;
+            border: 1.5px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            background: transparent;
+            animation: floatUp infinite linear;
+            box-shadow: inset 0 0 10px rgba(255,255,255,0.05);
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+            20% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { transform: translateY(-20vh) scale(1.2); opacity: 0; }
+        }
+
+        .screen {
+            display: none;
+            text-align: center;
+            z-index: 10;
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            padding: 20px;
+            animation: fadeIn 0.8s ease-out;
+        }
+        .screen.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .bear-circle {
+            width: 160px;
+            height: 160px;
+            background-color: #f5f5f5;
+            border-radius: 50%;
+            margin: 0 auto 30px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+        }
+        
+        .bear-circle img {
+            width: 130px;
+            height: 130px;
+            object-fit: contain;
+        }
+
+        h1 {
+            font-size: 24px;
+            line-height: 1.6;
+            margin: 0;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+        .click-hint {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.6);
+            margin-top: 20px;
+            animation: pulse 2s infinite;
+            cursor: pointer;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .buttons-container {
+            margin-top: 40px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: relative;
+            height: 60px;
+        }
+
+        button {
+            background: transparent;
+            border: 1.5px solid rgba(255, 255, 255, 0.8);
+            color: white;
+            font-family: inherit;
+            font-size: 18px;
+            padding: 8px 30px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: 500;
+            backdrop-filter: blur(5px);
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        button:active {
+            transform: scale(0.95);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        #noBtn {
+            position: relative; 
+            z-index: 20;
+        }
+
+        .meter-container {
+            margin-top: 30px;
+        }
+        #meter {
+            font-size: 40px;
+            color: #fff;
+            font-weight: 700;
+            margin-top: 10px;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+        }
+
+        #screen5 {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: #000;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="90" height="25"><text x="0" y="20" fill="%23b8004d" font-family="monospace" font-size="14" font-weight="bold" opacity="0.4">LOVE YOU</text></svg>');
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            direction: ltr; 
+        }
+        #screen5.active {
+            display: flex;
+            animation: fadeIn 1.5s ease-in;
+        }
+
+        .neon-text {
+            font-size: 50px;
+            color: #fff;
+            font-family: 'Arial Black', sans-serif;
+            text-shadow: 0 0 10px #ff00ff, 0 0 20px #ff00ff, 0 0 30px #ff00ff, 0 0 50px #ff00ff;
+            margin-bottom: 30px;
+            letter-spacing: 5px;
+            z-index: 101;
+        }
+
+        .neon-heart {
+            position: relative;
+            width: 120px;
+            height: 110px;
+            animation: heartbeat 1s infinite;
+            filter: drop-shadow(0 0 15px #ff00ff) drop-shadow(0 0 30px #ff00ff) drop-shadow(0 0 50px #ff00ff);
+            z-index: 101;
+        }
+        .neon-heart::before, .neon-heart::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            width: 60px;
+            height: 96px;
+            border-radius: 60px 60px 0 0;
+            background: white; 
+        }
+        .neon-heart::before {
+            left: 60px;
+            transform: rotate(-45deg);
+            transform-origin: 0 100%;
+        }
+        .neon-heart::after {
+            left: 0;
+            transform: rotate(45deg);
+            transform-origin: 100% 100%;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            20% { transform: scale(1.15); }
+            40% { transform: scale(1); }
+            60% { transform: scale(1.15); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="bubbles-bg"></div>
+
+    <div id="screen1" class="screen active" onclick="nextScreen(2)">
+        <div class="bear-circle">
+            <img src="1.gif" alt="ترحيب">
+        </div>
+        <h1>هلا سكوني 🐻💕</h1>
+        <div class="click-hint">(اضغطي على الشاشة)</div>
+    </div>
+
+    <div id="screen2" class="screen" onclick="nextScreen(3)">
+        <div class="bear-circle">
+            <img src="2.gif" alt="خجل">
+        </div>
+        <h1>عندي سؤال الج... 🫣</h1>
+        <div class="click-hint">(اضغطي على الشاشة)</div>
+    </div>
+
+    <div id="screen3" class="screen">
+        <div class="bear-circle">
+            <img src="3.gif" alt="سؤال">
+        </div>
+        <h1 id="questionText">هل تحبيني؟ 🫣</h1>
+        
+        <div class="buttons-container">
+            <button id="noBtn">لا</button>
+            <button id="yesBtn" onclick="showFinalScreen()">نعم</button>
+        </div>
+    </div>
+
+    <div id="screen4" class="screen">
+        <div class="bear-circle">
+            <img src="4.gif" alt="فرح">
+        </div>
+        <h1>كنت أدري 😍💖<br>أحبج هواي 🐻🌹</h1>
+        <div class="meter-container">
+            <div style="font-size: 16px; opacity: 0.8;">مقياس حبي الج:</div>
+            <div id="meter">0%</div>
+        </div>
+    </div>
+
+    <div id="screen5">
+        <div class="neon-text">LOVE YOU</div>
+        <div class="neon-heart"></div>
+    </div>
+
+    <script>
+        function createBubbles() {
+            const bg = document.getElementById('bubbles-bg');
+            for(let i = 0; i < 15; i++) {
+                let bubble = document.createElement('div');
+                bubble.className = 'bubble';
+                let size = Math.random() * 70 + 50; 
+                bubble.style.width = size + 'px';
+                bubble.style.height = size + 'px';
+                bubble.style.left = Math.random() * 100 + 'vw';
+                bubble.style.animationDuration = (Math.random() * 8 + 6) + 's';
+                bubble.style.animationDelay = Math.random() * 5 + 's';
+                bg.appendChild(bubble);
+            }
+        }
+        createBubbles();
+
+        function nextScreen(num) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById('screen' + num).classList.add('active');
+        }
+
+        const noBtn = document.getElementById("noBtn");
+        const qText = document.getElementById("questionText");
+        let escapes = 0;
+        const messages = [
+            "متأكدة؟ 😔💔",
+            "فكري زين 😭💕",
+            "تره ماكو غير نعم 😂💖",
+            "مستحيل تدوسين لا 🏃‍♂️💨"
+        ];
+
+        function moveNoButton() {
+            escapes++;
+            if(escapes <= messages.length) {
+                qText.innerHTML = messages[escapes-1];
+            }
+            noBtn.style.position = 'fixed';
+            const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+            const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+            const randomX = Math.floor(Math.random() * maxX) + 10;
+            const randomY = Math.floor(Math.random() * maxY) + 10;
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        noBtn.addEventListener("mouseover", moveNoButton);
+        noBtn.addEventListener("touchstart", function(e) {
+            e.preventDefault(); 
+            moveNoButton();
+        });
+
+        function showFinalScreen() {
+            nextScreen(4);
+            let meter = document.getElementById('meter');
+            let count = 0;
+            
+            let interval = setInterval(() => {
+                count += Math.floor(Math.random() * 99999) + 50000; 
+                
+                if(count > 9999999) {
+                    clearInterval(interval);
+                    meter.innerHTML = "∞ % 💖"; 
+                    meter.style.transform = "scale(1.2)";
+                    meter.style.transition = "transform 0.5s ease";
+                    
+                    setTimeout(() => {
+                        document.getElementById('bubbles-bg').style.display = 'none'; 
+                        document.querySelectorAll('.screen').forEach(s => s.style.display = 'none'); 
+                        document.body.style.background = '#000'; 
+                        document.getElementById('screen5').classList.add('active'); 
+                    }, 2500);
+
+                } else {
+                    meter.innerHTML = count.toLocaleString() + "%";
+                }
+            }, 30);
+        }
+    </script>
+</body>
+</html>
